@@ -2,7 +2,8 @@ pipeline {
     agent any
 
     tools {
-        nodejs 'Node20' 
+        nodejs 'Node20'  // the name you set in Global Tool Configuration
+    }
 
     stages {
         stage('Checkout') {
@@ -37,9 +38,10 @@ pipeline {
         }
         stage('Publish JUnit Results') {
             steps {
-                // junit 'test-results/results.xml'
-                // junit allowEmptyResults: true, testResults: '**/test-results/results.xml'
-                junit allowEmptyResults: true, testResults: '**/test-results/results.xml'
+                        // junit 'test-results/results.xml'
+                        // junit allowEmptyResults: true, testResults: '**/test-results/results.xml'
+        junit allowEmptyResults: true, testResults: '**/test-results/results.xml'
+
             }
         }
     }
